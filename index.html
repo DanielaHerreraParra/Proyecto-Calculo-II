@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartMobility | Control de Flujo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="bus-icon">🚌</div>
+                <div class="brand-text">
+                    <span class="main-title">SmartMobility</span>
+                    <span class="slogan">Ingeniería de Transporte</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Seleccionar Estación</label>
+                <select id="stationSelect" onchange="cambiarEstacion()">
+                    <option value="portal_norte">Portal Norte</option>
+                    <option value="calle_100">Calle 100</option>
+                    <option value="heroes">Héroes</option>
+                </select>
+            </div>
+
+            <nav class="menu">
+                <div id="nav-realtime" class="menu-item active" onclick="irAMonitor()">📊 Monitor Tiempo Real</div>
+                <div id="nav-integral" class="menu-item" onclick="ejecutarAnalisisHistorico()">🕒 Histórico (Integrales)</div>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="top-bar">
+                <div>
+                    <h1 id="stationTitle">Estación: Portal Norte</h1>
+                    <p id="viewSubtitle">Panel de control de flujo en vivo</p>
+                </div>
+                <div class="status-card">
+                    <div class="pulse-circle"></div>
+                    <span id="systemStatus">SISTEMA ACTIVO</span>
+                </div>
+            </header>
+
+            <div class="main-grid">
+                <section class="card chart-section">
+                    <div class="canvas-wrapper">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="side-panel">
+                    <div class="card result-card">
+                        <span class="kpi-label">Pasajeros Acumulados (N)</span>
+                        <div class="kpi-value" id="integralDisplay">0</div>
+                        <span class="kpi-math">$$ N = \int_{6}^{10} f(t) dt $$</span>
+                    </div>
+
+                    <div class="card" id="inputContainerCard">
+                        <h3>Ajuste de Variables ($f(t)$)</h3>
+                        <div class="input-grid" id="inputGrid">
+                            </div>
+                    </div>
+
+                    <div class="card info-card" id="statusMessage">
+                        <p>Modifique los valores para simular cambios en la demanda.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
